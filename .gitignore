@@ -1,0 +1,10 @@
+node_modules/
+dist/
+assets/react/
+.drafts/
+.dev.vars
+.wrangler/
+.agents/
+*.log
+.DS_Store
+Thumbs.db

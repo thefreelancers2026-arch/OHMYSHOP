@@ -1,0 +1,48 @@
+/* Five image-led stages sharing one continuous curved dotted ribbon trail. */
+/* Shared half-padding boundary with Reviews section (both use --surface) */
+.craft-journey{background:var(--surface);overflow:hidden;padding-bottom:clamp(24px,2.6vw,36px)}
+.craft-intro{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:end;margin-bottom:clamp(36px,4vw,56px)}
+.craft-intro h2{font-size:clamp(40px,5.1vw,74px);line-height:1.03;letter-spacing:-.025em;font-weight:500}
+.craft-intro h2 span{color:var(--accent);font-style:italic;font-weight:400}
+.craft-intro>p{max-width:410px;font-size:15px;line-height:1.85;padding-bottom:4px}
+.craft-flow{position:relative;isolation:isolate;max-width:1200px;margin-inline:auto;padding-bottom:24px}
+.craft-stages{list-style:none;padding:0;margin:0;position:relative}
+.craft-stage{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,92px);align-items:center;position:relative;padding-bottom:clamp(44px,4.8vw,72px)}
+.craft-stage:last-child{padding-bottom:0}
+.craft-photo{width:100%;aspect-ratio:1.5;position:relative;z-index:2;border-radius:12px;overflow:hidden;background:var(--surface-deep)}
+.craft-photo>img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.craft-stage:hover .craft-photo>img{transform:scale(1.035)}
+.craft-stage-copy{position:relative;z-index:2;max-width:380px;padding:16px 0}
+.craft-stage-copy h3{font:500 clamp(30px,3.4vw,46px)/1.08 var(--font-display);margin:14px 0 18px;color:var(--ink)}
+.craft-stage-copy p{font-size:15px;line-height:1.85;color:var(--body)}
+.craft-step{font:500 18px/1 var(--font-display);color:var(--accent);display:flex;align-items:center;gap:14px;letter-spacing:.04em}
+.craft-step::after{content:'';width:48px;height:1px;background:var(--line)}
+.craft-stage:nth-child(even){grid-template-columns:.9fr 1.1fr}
+.craft-stage:nth-child(even) .craft-photo{grid-column:2;grid-row:1}
+.craft-stage:nth-child(even) .craft-stage-copy{grid-column:1;grid-row:1;justify-self:center}
+.craft-ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.craft-ribbon-edge{fill:none;stroke:#B8A58F;stroke-width:1.2;stroke-dasharray:4 5;vector-effect:non-scaling-stroke;stroke-linecap:round;opacity:.7}
+.craft-closing{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px;margin-top:36px;border-top:1px solid var(--line)}
+.craft-closing>p{font:500 28px/1.25 var(--font-display);font-style:italic;color:var(--ink)}
+.craft-closing>a{font-size:13px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
+
+@media(max-width:900px){
+  .craft-intro{gap:28px}
+  .craft-stage{gap:32px;padding-bottom:44px}
+  .craft-stage-copy h3{font-size:34px}
+}
+@media(max-width:700px){
+  .craft-intro{display:block;margin-bottom:32px}
+  .craft-intro h2{font-size:clamp(34px,9vw,46px)}
+  .craft-intro>p{margin-top:16px;font-size:14px;line-height:1.75}
+  .craft-stage,.craft-stage:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;padding-bottom:36px}
+  .craft-photo{aspect-ratio:.95;border-radius:8px}
+  .craft-stage-copy{padding:0;min-width:0}
+  .craft-stage-copy h3{font-size:24px;margin:8px 0 10px}
+  .craft-stage-copy p{font-size:13px;line-height:1.6}
+  .craft-step{font-size:14px;gap:10px}
+  .craft-step::after{width:24px}
+  .craft-ribbon{opacity:.45}
+  .craft-closing{flex-direction:column;align-items:flex-start;gap:10px;padding-top:20px;margin-top:24px}
+  .craft-closing>p{font-size:24px}
+}
