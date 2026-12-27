@@ -26,6 +26,15 @@ Built strictly for **product handling** and **sales handling** — **no** invoic
 - **Sales:** permanent INR sales ledger, KPI summary cards, rolling 6-month revenue chart, top-selling pieces, manual sale entry, void/restore toggle, and CSV export.
 - **Reviews:** approve, reject, or delete customer-submitted stories.
 
+## Deploy to Vercel (Ready Out of the Box)
+1. Push this repo to GitHub and import **`thefreelancers2026-arch/OHMYSHOP`** in [Vercel](https://vercel.com/new).
+2. Vercel auto-reads [`vercel.json`](vercel.json):
+   - **Framework Preset:** Other (`null`)
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+3. Click **Deploy** — `/`, `/products`, `/legal`, `/admin`, and all pre-rendered `/pieces/<id>` pages work immediately over Vercel's CDN.
+4. *(Optional later)* Connect Supabase for live Admin auth/products/sales/reviews and add your WhatsApp number in `site-config.js`.
+
 ## Connecting Live Supabase + Cloudflare Workers
 1. Create a Supabase project and run the 3 migrations in `supabase/migrations/`:
    - `0001_catalog_admin.sql`

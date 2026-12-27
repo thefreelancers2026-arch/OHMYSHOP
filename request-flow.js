@@ -181,11 +181,11 @@
           body: serialized
         });
         if (!res.ok) {
-          const body = await res.json().catch(() => ({}));
-          if (res.status === 503) {
-            showFallbackPreview(payload, "Online submission isn't connected yet. Send your prepared request below.");
+          if (res.status === 404 || res.status === 405 || res.status === 503) {
+            showFallbackPreview(payload, "Prepared below — send your request via WhatsApp or email.");
             return;
           }
+          const body = await res.json().catch(() => ({}));
           throw new Error(body.error || "Could not submit your request right now.");
         }
         const data = await res.json();

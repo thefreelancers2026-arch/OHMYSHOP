@@ -62,6 +62,10 @@ export function FeedbackForm({ endpoint = "" }: { endpoint?: string }) {
         body: serialized
       })
       if (!res.ok) {
+        if (res.status === 404 || res.status === 405 || res.status === 503) {
+          setStatus("Review submissions will open once the live store API is connected.")
+          return
+        }
         const body = await res.json().catch(() => ({}))
         throw new Error(body.error || "Could not submit your review right now.")
       }
